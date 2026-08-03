@@ -1,0 +1,20 @@
+{
+  "name": "stock-premarket-briefing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local pre-market portfolio briefing dashboard and scheduled analysis runner.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check_syntax.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "report": "node src/analyzer.js",
+    "report:force": "node src/analyzer.js --force",
+    "smoke:live": "node scripts/smoke_live.js",
+    "schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/install_scheduled_task.ps1",
+    "premarket": "powershell -ExecutionPolicy Bypass -File scripts/run_premarket.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

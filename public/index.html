@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Pre-market Briefing</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Pre-market Briefing</h1>
+      <p>Live portfolio, market, metals, oil, and bond analysis.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-control">
+        <label for="timezoneSelect">Timezone</label>
+        <select id="timezoneSelect"></select>
+      </div>
+      <button id="themeToggle" type="button" class="icon-button" title="Toggle color mode">Light</button>
+      <button id="updateBriefing" class="primary">Update</button>
+    </div>
+  </header>
+
+  <nav class="floating-nav" aria-label="Briefing sections">
+    <a href="#macroSection"><span></span>Markets</a>
+    <a href="#glanceSection"><span></span>At a glance</a>
+    <a href="#portfolioSection"><span></span>Portfolio</a>
+    <a href="#settingsSection"><span></span>Settings</a>
+  </nav>
+
+  <main>
+    <div id="updateNotice" class="notice full">Loading briefing.</div>
+
+    <section id="macroSection" class="briefing-section full" aria-labelledby="macroHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="macroHeading">Markets, Metals & Bonds</h2>
+        </div>
+        <div class="section-actions">
+          <span id="briefingTime">Not updated</span>
+          <button id="macroToggle" type="button" class="section-toggle" aria-expanded="true" aria-controls="macroAnalysis">Minimize</button>
+        </div>
+      </div>
+      <div id="macroAnalysis" class="analysis-groups"></div>
+    </section>
+
+    <section id="glanceSection" class="briefing-section full" aria-labelledby="glanceHeading">
+      <div class="section-heading">
+        <h2 id="glanceHeading">Portfolio At A Glance</h2>
+      </div>
+      <div id="glanceGrid" class="glance-grid"></div>
+    </section>
+
+    <section id="portfolioSection" class="briefing-section full" aria-labelledby="portfolioHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="portfolioHeading">My Portfolio</h2>
+        </div>
+        <span id="portfolioCount">0 tickers</span>
+      </div>
+      <div id="portfolioAnalysis" class="analysis-grid"></div>
+    </section>
+
+    <section id="settingsSection" class="briefing-section full" aria-labelledby="settingsHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="settingsHeading">Briefing Settings</h2>
+          <p>Symbols used for the live briefing and scheduled analysis.</p>
+        </div>
+        <span id="settingsStatus">Ready</span>
+      </div>
+      <form id="settingsForm" class="settings-grid">
+        <div>
+          <label for="tickerInput">My holding ticker symbols</label>
+          <textarea id="tickerInput" rows="5" spellcheck="false" placeholder="AAPL, MSFT, NVDA"></textarea>
+        </div>
+        <div>
+          <label for="marketSymbolsInput">Market analysis</label>
+          <textarea id="marketSymbolsInput" rows="5" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label for="commoditySymbolsInput">Metals & oil analysis</label>
+          <textarea id="commoditySymbolsInput" rows="5" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label for="bondSymbolsInput">Bond analysis</label>
+          <textarea id="bondSymbolsInput" rows="5" spellcheck="false"></textarea>
+        </div>
+        <div class="settings-actions">
+          <button type="submit">Save settings</button>
+        </div>
+      </form>
+      <p class="hint">Watchlist format: SYMBOL | Display name | News query. Holdings can be comma, space, or line separated.</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
